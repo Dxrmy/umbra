@@ -107,6 +107,8 @@ public final class VulkanDiscoveryCache {
         }
     }
 
+    public static void clearMemoryCache() { MEM.clear(); }
+
     public static void putAsync(String key, PatchedShader ps) {
         if (key == null || ps == null || ps.samplers() != null) return;
         MEM.put(key, ps);

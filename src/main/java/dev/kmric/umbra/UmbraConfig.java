@@ -80,6 +80,8 @@ public final class UmbraConfig {
     }
 
     public static int clearShaderCache() {
+        GlslDiskCache.clearMemoryCache();
+        VulkanDiscoveryCache.clearMemoryCache();
         Path cacheDir = FabricLoader.getInstance().getGameDir().resolve("cache").resolve("iris-glsl-cache");
         if (!Files.isDirectory(cacheDir)) {
             return 0;
