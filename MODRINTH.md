@@ -42,15 +42,10 @@
 ---
 
 <details>
-<summary><strong>Technical Details &amp; Building from Source</strong></summary>
+<summary><strong>Technical Details</strong></summary>
 
 - `GlslDiskCache` and `VulkanDiscoveryCache` key patched shaders by Iris version + patch parameters and write asynchronously via a background daemon writer with 256 MB LRU pruning.
 - `ShadowCullHelper` + `ShadowRendererCullingMixin` cull `skyLight == 0` entities/block entities only when `!packHasVoxelization` and the dimension has sky light.
 - `ShadowPassHelper` gates all shadow-layer skips behind `UmbraConfig.shadowPassSkips && ShadowRenderingState.areShadowsCurrentlyBeingRendered()`.
-- Compiles with **JDK 25** (`javac --release 25` + `jar`) via `build.ps1`:
-
-```powershell
-.\build.ps1
-```
 
 </details>
