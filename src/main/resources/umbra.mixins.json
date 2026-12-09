@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.kmric.umbra.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "dev.kmric.umbra.UmbraMixinPlugin",
+  "client": [
+    "AbstractSignRendererMixin",
+    "EyesLayerMixin",
+    "EnergySwirlLayerMixin",
+    "EntityRendererNameTagMixin",
+    "BeaconRendererMixin",
+    "MapRendererMixin",
+    "AbstractEndPortalRendererMixin",
+    "BannerRendererMixin",
+    "EquipmentLayerShadowMixin",
+    "ShadowRendererCullingMixin",
+    "EMFModelPartRootMixin",
+    "EMFCubeMixin",
+    "ETFTextureMultipleMixin",
+    "ETFEmissiveShadowMixin",
+    "SkinLayersShadowMixin",
+    "WingRendererMixin",
+    "ModelPartsParticleSystemMixin",
+    "DamageOverlayLayerMixin",
+    "TransformPatcherMixin",
+    "VulkanShaderPatcherMixin",
+    "SkyboxManagerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

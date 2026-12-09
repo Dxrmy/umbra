@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "umbra",
+  "version": "2.2.0",
+  "name": "Umbra",
+  "description": "Zero-visual-impact shader & shadow-pass optimizer for Fabric + Iris. Persistent Iris GLSL & Vulkan shader disk cache, EMF fast cube compilation & shadow-pass pose reuse, and dynamic shadow-pass culling.",
+  "authors": ["Dxrmy"],
+  "icon": "assets/umbra/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "dev.kmric.umbra.gui.UmbraModMenu"
+    ]
+  },
+  "mixins": [
+    "umbra.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=26.3"
+  }
+}
