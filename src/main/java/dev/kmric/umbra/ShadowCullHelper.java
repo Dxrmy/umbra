@@ -34,7 +34,7 @@ public final class ShadowCullHelper {
     private ShadowCullHelper() {}
 
     public static boolean shouldCullEntity(Entity entity, boolean packHasVoxelization) {
-        if (entity == null) {
+        if (!UmbraConfig.undergroundShadowCulling || entity == null) {
             return false;
         }
         // 1. Non-shadow-casting entity types (no opaque shadow geometry)
@@ -81,7 +81,7 @@ public final class ShadowCullHelper {
     }
 
     public static void cullUndergroundBlockEntities(List<BlockEntityRenderState> states, boolean packHasVoxelization) {
-        if (packHasVoxelization || states == null || states.isEmpty()) {
+        if (!UmbraConfig.undergroundShadowCulling || packHasVoxelization || states == null || states.isEmpty()) {
             return;
         }
         ClientLevel level = Minecraft.getInstance().level;

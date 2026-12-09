@@ -53,6 +53,32 @@ public final class UmbraConfig {
         } catch (IOException ignored) {}
     }
 
+    public static void resetToDefaults() {
+        shaderDiskCache = true;
+        undergroundShadowCulling = true;
+        shadowPassSkips = true;
+        emfFastCompile = true;
+        save();
+    }
+
+    public static long[] getShaderCacheStats() {
+        Path cacheDir = FabricLoader.getInstance().getGameDir().resolve("cache").resolve("iris-glsl-cache");
+        if (!Files.isDirectory(cacheDir)) {
+            return new long[]{0L, 0L};
+        }
+        long count = 0L;
+        long bytes = 0L;
+        try (Stream<Path> files = Files.list(cacheDir)) {
+            for (Path p : files.toList()) {
+                if (Files.isRegularFile(p)) {
+                    count++;
+                    bytes += Files.size(p);
+                }
+            }
+        } catch (IOException ignored) {}
+        return new long[]{count, bytes};
+    }
+
     public static int clearShaderCache() {
         Path cacheDir = FabricLoader.getInstance().getGameDir().resolve("cache").resolve("iris-glsl-cache");
         if (!Files.isDirectory(cacheDir)) {

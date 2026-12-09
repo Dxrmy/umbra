@@ -209,6 +209,10 @@ public final class GlslDiskCache {
         }
     }
 
+    public static int getHits() { return HITS.get(); }
+    public static int getMisses() { return MISSES.get(); }
+    public static int getMemoryEntries() { return MEMORY_CACHE.size(); }
+
     public static void putAsync(String key, Map<PatchShaderType, String> transformed) {
         if (key == null || transformed == null || transformed.isEmpty()) return;
         EnumMap<PatchShaderType, String> copy = new EnumMap<>(PatchShaderType.class);
